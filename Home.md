@@ -2,7 +2,12 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home.zh-CN)
 
-**Kltyton Bedrock Runtime (KBR)** extends GeckoLib with Bedrock model and particle runtime capabilities, animation composition, and model-part selection and collision. This Wiki documents KBR **0.4.0**.
+**Kltyton Bedrock Runtime (KBR)** extends GeckoLib with Bedrock model and particle runtime capabilities, animation composition, and model-part selection and collision. This Wiki documents the core library APIs up to **0.4.2-lite**.
+
+## Lite edition vs. full edition
+
+- **KBR Lite (`0.4.2-lite`, [`lite` branch](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite))**: Contains the core library APIs documented in this Wiki — 1D/2D BlendSpace animation graphs, layered poses and Hermite transitions, Tree/Baked models, Bedrock `poly_mesh` geometry, Bedrock particles and Molang (billboard and 3D model particles), OBB part selection/combat/collision/server sync, GeckoLib keyframe skills, and model-based block shapes — including post-0.4.1 bug fixes and base API improvements. It omits the Bedrock add-on runtime (running original Bedrock resource/behavior packs, `.mcpack`/`.mcaddon`, Script API, add-on entities/items/blocks/worldgen).
+- **Shared identity**: Lite uses the same mod ID (`kltyton_bedrock_runtime`), Java packages (`com.kltyton.bedrockruntime`), CurseForge project page, and Maven artifact IDs as the full edition, with versions suffixed `-lite`. Install either Lite or the full edition, not both.
 
 ## Choose your starting point
 
@@ -14,6 +19,7 @@
 | Load polygon models or declare static geometry | [Models and poly_mesh](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models) |
 | Create billboard and model particles | [Particles and Molang](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Particles) |
 | Register body parts, handle contacts or query hits | [Collision and events](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events) |
+| Opt players into part OBBs | [Player part OBBs](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In) |
 | Build model-derived block shapes | [Block geometry](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry) |
 | Resolve resource or integration mistakes | [FAQ](https://github.com/kltyton/KltytonBedrockRuntime/wiki/FAQ) |
 

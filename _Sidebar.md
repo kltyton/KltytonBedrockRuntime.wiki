@@ -9,6 +9,7 @@
 - [Models and poly_mesh](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models)
 - [Particles and Molang](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Particles)
 - [Collision and events](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events)
+- [Player part OBBs](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In)
 - [Block geometry](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry)
 - [FAQ](https://github.com/kltyton/KltytonBedrockRuntime/wiki/FAQ)
 
@@ -21,6 +22,7 @@
 - [模型与 poly_mesh](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models.zh-CN)
 - [粒子与 MoLang](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Particles.zh-CN)
 - [碰撞与事件](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events.zh-CN)
+- [玩家部位 OBB](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In)
 - [方块几何](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry.zh-CN)
 - [常见问题](https://github.com/kltyton/KltytonBedrockRuntime/wiki/FAQ.zh-CN)
 

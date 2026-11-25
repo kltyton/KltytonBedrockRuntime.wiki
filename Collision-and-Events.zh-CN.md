@@ -31,7 +31,7 @@ public void kltyton_bedrock_runtime$registerObbBones(ObbBoneRegistrar registrar)
 | `ObbBuiltinDataKeys` | `com.kltyton.bedrockruntime.api.data.builtin.key` |
 | `ObbPartHealth` | `com.kltyton.bedrockruntime.api.data.builtin.health` |
 
-使用模型中真实的骨骼名。`ALL` 选择全部捕获部位；`BASE` 选择标准人形身体部位；`HUMAN_BASE` 还包含持物。内置玩家接入使用 `HUMAN_BASE`，其他实体自行注册。空注册方法属于错误。
+使用模型中真实的骨骼名。`ALL` 选择全部捕获部位；`BASE` 选择标准人形身体部位；`HUMAN_BASE` 还包含持物。玩家默认保持原版命中判定和推挤；需要玩家部位 OBB 的模组按[玩家部位 OBB](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In)显式接入。空注册方法属于错误。
 
 `dataFactory` 为每个选中部位创建独立值。此例让每个部位拥有独立生命值对象，并让右臂额外接入攻击接触及硬碰撞。
 

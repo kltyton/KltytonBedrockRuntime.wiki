@@ -31,7 +31,7 @@ Imports:
 | `ObbBuiltinDataKeys` | `com.kltyton.bedrockruntime.api.data.builtin.key` |
 | `ObbPartHealth` | `com.kltyton.bedrockruntime.api.data.builtin.health` |
 
-Use real bone names. `ALL` selects all captured parts, `BASE` selects standard humanoid body parts, and `HUMAN_BASE` also includes held items. The built-in player integration uses `HUMAN_BASE`; other entities register their own parts. An empty registration is an error.
+Use real bone names. `ALL` selects all captured parts, `BASE` selects standard humanoid body parts, and `HUMAN_BASE` also includes held items. Players use vanilla hit detection and pushing by default; mods that want player part OBBs opt in explicitly as shown in [Player part OBBs](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In). An empty registration is an error.
 
 `dataFactory` creates an independent value for each selected part. In the example, each part gets its own health object; the right arm additionally opts into attack contact and hard collision.
 

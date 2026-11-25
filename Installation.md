@@ -4,23 +4,28 @@
 
 ## Pick the matching build
 
-| Minecraft | Loaders | Java | GeckoLib |
+| Minecraft | Loaders | Java | Minimum GeckoLib |
 | --- | --- | --- | --- |
 | 1.20.1 | Fabric / Forge | 17 | 4.8.4 |
 | 1.21.1 | Fabric / NeoForge | 21 | 4.9.2 |
 | 26.1.2 | Fabric / NeoForge | 25 | 5.5.2 |
 | 26.2 | Fabric / NeoForge | 25 | 5.5.3 |
 
-Use the exact Minecraft/loader pair shown on the file. GeckoLib's version is target-specific; do not mix GeckoLib 4 packages with GeckoLib 5 examples.
+Use the exact Minecraft/loader pair shown on the file. The GeckoLib column lists the minimum compatible version; later GeckoLib releases for the same Minecraft version are accepted. Do not mix GeckoLib 4 packages with GeckoLib 5 examples.
+
+## Standard vs. Lite
+
+- **Lite (`0.4.2-lite`)**: Recommended when you only need KBR's core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, model blocks) without the Bedrock add-on runtime.
+- **Same mod ID**: Both editions share `kltyton_bedrock_runtime` and live on the same CurseForge project page. Install either Lite or the full edition — never both at once.
 
 ## Player installation
 
 1. Install the required loader for the instance.
 2. Add the matching GeckoLib file.
 3. On Fabric, also install Fabric API and Forge Config API Port.
-4. Add the regular KBR JAR and the mod that uses it. For multiplayer, follow that mod's installation requirements for both the client and server.
+4. Add the regular KBR JAR (full or `-lite`) and the mod that uses it. For multiplayer, follow that mod's installation requirements for both the client and server.
 
-A regular filename looks like `kltyton_bedrock_runtime-neoforge-26.2-0.4.0.jar`. Do not put common API, source or Javadoc artifacts into `mods/`.
+A regular filename looks like `kltyton_bedrock_runtime-neoforge-26.2-0.4.2-lite.jar`. Do not put common API, source or Javadoc artifacts into `mods/`.
 
 KBR provides a runtime and APIs. The integrating mod supplies its entities, models, animation choices and effects; installing the library cannot infer new animation layers for every other mod.
 

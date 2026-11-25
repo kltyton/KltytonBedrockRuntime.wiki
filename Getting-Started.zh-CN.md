@@ -20,14 +20,14 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.2:0.4.0'
-    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.2:0.4.0'
+    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.2:0.4.2-lite'
+    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.2:0.4.2-lite'
 }
 ```
 
 保留已有加载器和 GeckoLib 的依赖配置及 GeckoLib 仓库。Fabric 1.20.1/1.21.1 的加载器产物应通过所在 Loom 工程的 mod 依赖配置接入；Fabric 26.x 和 NeoForge 使用各目标构建插件对应的配置。
 
-common 产物提供编译期 API；加载器产物是可安装模组。其他版本与加载器按[坐标表](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/versions/README.zh-CN.md)替换。
+Lite 版使用相同的 Maven 组与产物名，版本号带 `-lite` 后缀（由 [`lite` 分支](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite)构建）。common 产物提供编译期 API；加载器产物是可安装模组。其他版本与加载器按[坐标表](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/versions/README.zh-CN.md)替换。
 
 还需在自己的模组元数据中声明运行依赖。KBR 的 modid 为 `kltyton_bedrock_runtime`。
 

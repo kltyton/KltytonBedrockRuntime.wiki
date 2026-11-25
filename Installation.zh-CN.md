@@ -4,23 +4,28 @@
 
 ## 选择对应构建
 
-| Minecraft | 加载器 | Java | GeckoLib |
+| Minecraft | 加载器 | Java | 最低 GeckoLib |
 | --- | --- | --- | --- |
 | 1.20.1 | Fabric / Forge | 17 | 4.8.4 |
 | 1.21.1 | Fabric / NeoForge | 21 | 4.9.2 |
 | 26.1.2 | Fabric / NeoForge | 25 | 5.5.2 |
 | 26.2 | Fabric / NeoForge | 25 | 5.5.3 |
 
-文件的 Minecraft 与加载器必须和实例一致。GeckoLib 按目标分别适配；GeckoLib 4 的包名和 GeckoLib 5 的示例不能混用。
+文件的 Minecraft 与加载器必须和实例一致。GeckoLib 列为最低兼容版本，同一 Minecraft 版本的后续 GeckoLib 版本同样可用；GeckoLib 4 的包名和 GeckoLib 5 的示例不能混用。
+
+## 完整版与 Lite 版
+
+- **Lite 版（`0.4.2-lite`）**：只需要基础库 API（动画图、Tree/Baked/`poly_mesh`、基岩粒子与 MoLang、OBB 部位选择/碰撞、关键帧技能、模型方块），不需要基岩附加包运行时时推荐选用。
+- **二选一安装**：两个版本共用模组 ID `kltyton_bedrock_runtime` 与同一个 CurseForge 项目页，只能安装其中一个，不可同时放入 `mods/`。
 
 ## 玩家安装步骤
 
 1. 为实例安装所需加载器。
 2. 加入对应版本的 GeckoLib。
 3. Fabric 还需安装 Fabric API 与 Forge Config API Port。
-4. 加入普通 KBR JAR 和使用它的模组。多人游戏按内容模组要求配置客户端与服务端。
+4. 加入普通 KBR JAR（完整版或 `-lite` 版）和使用它的模组。多人游戏按内容模组要求配置客户端与服务端。
 
-普通文件名形如 `kltyton_bedrock_runtime-neoforge-26.2-0.4.0.jar`。common API、源码包和 Javadoc 包不应放入 `mods/`。
+普通文件名形如 `kltyton_bedrock_runtime-neoforge-26.2-0.4.2-lite.jar`。common API、源码包和 Javadoc 包不应放入 `mods/`。
 
 KBR 提供运行能力和 API。实体、模型、动作选择及特效由接入模组提供；安装库本身不会推导出其他所有模组所需的动画分层。
 

@@ -20,14 +20,14 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.2:0.4.0'
-    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.2:0.4.0'
+    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.2:0.4.2-lite'
+    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.2:0.4.2-lite'
 }
 ```
 
 Keep your existing loader and GeckoLib dependency setup, including GeckoLib's repository. For Fabric 1.20.1/1.21.1, use your Loom mod dependency configurations for the loader artifact. Fabric 26.x and NeoForge use the configurations selected by their target build plugins.
 
-Common artifacts are compile-time API artifacts. Loader artifacts are installable mods. Substitute the Minecraft version and loader using the [coordinate table](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/versions/README.md).
+Lite releases use the same Maven group and artifact IDs with `-lite` versions (built from the [`lite` branch](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite)). Common artifacts are compile-time API artifacts. Loader artifacts are installable mods. Substitute the Minecraft version and loader using the [coordinate table](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/versions/README.md).
 
 Declare the runtime dependency in your mod metadata as well. KBR's mod ID is `kltyton_bedrock_runtime`.
 
