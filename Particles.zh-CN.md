@@ -70,7 +70,7 @@ KBR 从普通客户端资源读取基岩风格的粒子定义，提供粒子运�
 
 ## 客户端 API
 
-以下示例对应 26.2，放在自己的客户端代码中：
+以下示例对应 26.2 / 26.3，放在自己的客户端代码中：
 
 ```java
 import com.kltyton.bedrockruntime.client.particle.runtime.MolangParticleOption;

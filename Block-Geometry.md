@@ -2,7 +2,7 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry.zh-CN) · [Home](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home)
 
-The advanced automatic model-block APIs on this page target **Minecraft 26.2, Fabric and NeoForge**. They read packaged Java block-model `elements` and prepare server-safe shapes. Use the target's API rather than copying imports to another Minecraft version.
+The advanced automatic model-block APIs on this page target **Minecraft 26.2 / 26.3, Fabric and NeoForge**. They read packaged Java block-model `elements` and prepare server-safe shapes. Use the target's API rather than copying imports to another Minecraft version.
 
 ## Choose AABB or OBB
 
@@ -14,7 +14,7 @@ VoxelShape detailed = ModelShapeProvider.shape(
 VoxelShape axisAligned = ModelShapeProvider.shape(model, BlockShapeMode.AABB);
 ```
 
-`ModelShapeProvider` and `BlockShapeMode` are in `com.kltyton.bedrockruntime.api.block.shape`. The other types are the 26.2 native `Identifier`, `Direction` and `VoxelShape`.
+`ModelShapeProvider` and `BlockShapeMode` are in `com.kltyton.bedrockruntime.api.block.shape`. The other types are the 26.2/26.3 native `Identifier`, `Direction` and `VoxelShape`.
 
 Run preparation during registration/setup. Return the prepared shape from the block's normal shape/collision methods.
 
@@ -49,7 +49,7 @@ Each axis may extend at most four cells from the origin; model coordinates are c
 
 ## Server configuration
 
-Edit the loader-generated `kltyton_bedrock_runtime-server.toml`:
+Edit the loader-generated `kltyton_bedrock_runtime-server.toml` (or `kltyton_bedrock_runtime-synced.toml` on NeoForge 26.3 / FML 12):
 
 ```toml
 vanillaSlantedBlockObb = true
@@ -79,6 +79,6 @@ Client resource packs, animated renderers and visual model overrides do not auto
 
 ## Parsing existing element arrays
 
-The 26.2 API also exposes `ModelShapeCache.buildForElements(JsonArray, Direction)` and its `ShapeSet`/`Cell` results for callers that already hold model elements.
+The 26.2/26.3 API also exposes `ModelShapeCache.buildForElements(JsonArray, Direction)` and its `ShapeSet`/`Cell` results for callers that already hold model elements.
 
 See the [block-shape reference](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/block_shapes.md) for provider registration, origin hooks and detailed configuration behavior.

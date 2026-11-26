@@ -10,6 +10,7 @@
 | 1.21.1 | Fabric / NeoForge | 21 | 4.9.2 |
 | 26.1.2 | Fabric / NeoForge | 25 | 5.5.2 |
 | 26.2 | Fabric / NeoForge | 25 | 5.5.3 |
+| 26.3 | Fabric / NeoForge | 25 | 5.5.7 |
 
 文件的 Minecraft 与加载器必须和实例一致。GeckoLib 列为最低兼容版本，同一 Minecraft 版本的后续 GeckoLib 版本同样可用；GeckoLib 4 的包名和 GeckoLib 5 的示例不能混用。
 
@@ -25,14 +26,14 @@
 3. Fabric 还需安装 Fabric API 与 Forge Config API Port。
 4. 加入普通 KBR JAR（完整版或 `-lite` 版）和使用它的模组。多人游戏按内容模组要求配置客户端与服务端。
 
-普通文件名形如 `kltyton_bedrock_runtime-neoforge-26.2-0.4.2-lite.jar`。common API、源码包和 Javadoc 包不应放入 `mods/`。
+普通文件名形如 `kltyton_bedrock_runtime-neoforge-26.3-0.4.2-lite.jar`。common API、源码包和 Javadoc 包不应放入 `mods/`。
 
 KBR 提供运行能力和 API。实体、模型、动作选择及特效由接入模组提供；安装库本身不会推导出其他所有模组所需的动画分层。
 
 ## 配置与资源包
 
 - 客户端选择显示使用 `kltyton_bedrock_runtime-client.toml`。按住显示的键位默认未绑定，可在控制设置中配置。
-- 服务端模型形状使用 `kltyton_bedrock_runtime-server.toml`，以加载器实际生成的位置为准；Forge 1.20.1 位于世界的 `serverconfig/` 目录。
+- 服务端模型形状使用 `kltyton_bedrock_runtime-server.toml`（NeoForge 26.3 / FML 12 为 `kltyton_bedrock_runtime-synced.toml`），以加载器实际生成的位置为准；Forge 1.20.1 位于世界的 `serverconfig/` 目录。
 - 资源包可按[模型](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models.zh-CN)和[粒子](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Particles.zh-CN)页面的路径提供资源。
 - `F3+T` 可重载客户端资源。客户端的贴图或模型替换不会自行替换服务端方块物理。
 

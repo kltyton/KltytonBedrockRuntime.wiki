@@ -6,22 +6,22 @@ KBR's Maven group is `com.kltyton` and its Java package is `com.kltyton.bedrockr
 
 ## Dependencies
 
-For NeoForge 26.2:
+For NeoForge 26.3:
 
 ```groovy
 repositories {
     maven {
         url = 'https://maven.sighs.cc/repository/maven-public/'
         content {
-            includeModule 'com.kltyton', 'kltyton_bedrock_runtime-common-26.2'
-            includeModule 'com.kltyton', 'kltyton_bedrock_runtime-neoforge-26.2'
+            includeModule 'com.kltyton', 'kltyton_bedrock_runtime-common-26.3'
+            includeModule 'com.kltyton', 'kltyton_bedrock_runtime-neoforge-26.3'
         }
     }
 }
 
 dependencies {
-    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.2:0.4.2-lite'
-    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.2:0.4.2-lite'
+    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.4.2-lite'
+    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.4.2-lite'
 }
 ```
 
@@ -65,7 +65,7 @@ The [examples](https://github.com/kltyton/KltytonBedrockRuntime/tree/main/exampl
 Build one target with its own Wrapper:
 
 ```powershell
-cd .\targets\neoforge-26.2
+cd .\targets\neoforge-26.3
 .\gradlew.bat build
 ```
 

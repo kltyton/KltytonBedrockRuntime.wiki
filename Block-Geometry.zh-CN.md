@@ -2,7 +2,7 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry.zh-CN) · [首页](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home.zh-CN)
 
-本页高级自动模型方块 API 对应 **Minecraft 26.2、Fabric 与 NeoForge**。它读取已打包 Java 方块模型的 `elements`，准备可供服务端使用的形状。其他版本应采用对应目标的 API，不直接照搬导入。
+本页高级自动模型方块 API 对应 **Minecraft 26.2 / 26.3、Fabric 与 NeoForge**。它读取已打包 Java 方块模型的 `elements`，准备可供服务端使用的形状。其他版本应采用对应目标的 API，不直接照搬导入。
 
 ## 选择 AABB 或 OBB
 
@@ -14,7 +14,7 @@ VoxelShape detailed = ModelShapeProvider.shape(
 VoxelShape axisAligned = ModelShapeProvider.shape(model, BlockShapeMode.AABB);
 ```
 
-`ModelShapeProvider`、`BlockShapeMode` 位于 `com.kltyton.bedrockruntime.api.block.shape`。其他类型是 26.2 原生的 `Identifier`、`Direction`、`VoxelShape`。
+`ModelShapeProvider`、`BlockShapeMode` 位于 `com.kltyton.bedrockruntime.api.block.shape`。其他类型是 26.2/26.3 原生的 `Identifier`、`Direction`、`VoxelShape`。
 
 在注册/初始化阶段预处理，再从方块的正常选择/碰撞形状方法返回预备形状。
 
@@ -49,7 +49,7 @@ flowchart LR
 
 ## 服务端配置
 
-编辑加载器生成的 `kltyton_bedrock_runtime-server.toml`：
+编辑加载器生成的 `kltyton_bedrock_runtime-server.toml`（NeoForge 26.3 / FML 12 为 `kltyton_bedrock_runtime-synced.toml`）：
 
 ```toml
 vanillaSlantedBlockObb = true
@@ -79,6 +79,6 @@ blockModelBlacklist = ["minecraft:chest", "minecraft:trapped_chest"]
 
 ## 解析已有元素数组
 
-26.2 还公开 `ModelShapeCache.buildForElements(JsonArray, Direction)` 及 `ShapeSet`、`Cell` 结果，供已持有模型元素的调用方使用。
+26.2/26.3 还公开 `ModelShapeCache.buildForElements(JsonArray, Direction)` 及 `ShapeSet`、`Cell` 结果，供已持有模型元素的调用方使用。
 
 Provider 注册、原点 hooks 和详细配置行为见[方块形状参考](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/block_shapes.md)。

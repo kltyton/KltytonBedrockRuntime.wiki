@@ -70,7 +70,7 @@ After the resource is loaded, an administrator can preview it with:
 
 ## Client API
 
-In your client code on 26.2:
+In your client code on 26.2 / 26.3:
 
 ```java
 import com.kltyton.bedrockruntime.client.particle.runtime.MolangParticleOption;
