@@ -2,11 +2,11 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home.zh-CN)
 
-**Kltyton Bedrock Runtime（KBR）** 为 GeckoLib 扩展基岩版模型与粒子运行能力、动画组合，以及模型部位选择和碰撞。本 Wiki 对应基础库 API（已更新至 **0.4.4-lite**）。
+**Kltyton Bedrock Runtime（KBR）** 为 GeckoLib 扩展基岩版模型与粒子运行能力、动画组合，以及模型部位选择和碰撞。本 Wiki 对应基础库 API（已更新至 **0.4.5-lite**）。
 
 ## Lite 版与完整版
 
-- **KBR Lite（`0.4.4-lite`，[`lite` 分支](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite)）**：仅包含本 Wiki 文档对应的基础库 API——1D/2D BlendSpace 连续动画混合、分层姿势（遮罩、增量与 Hermite 过渡）、Tree/Baked 模型、基岩版 `poly_mesh` 网格模型、基岩版粒子与 MoLang（Billboard 与 3D 模型粒子）、OBB 部位选择/战斗/碰撞/服务端同步、GeckoLib 关键帧技能和模型方块，并包含 0.4.1 之后针对这些基础功能的修复与改进；不含完整版的基岩附加包运行时（原样加载基岩资源包/行为包/`.mcpack`/`.mcaddon`、Script API、附加包实体/物品/方块/世界生成等）。
+- **KBR Lite（`0.4.5-lite`，[`lite` 分支](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite)）**：仅包含本 Wiki 文档对应的基础库 API——1D/2D BlendSpace 连续动画混合、分层姿势（遮罩、增量与 Hermite 过渡）、Tree/Baked 模型、基岩版 `poly_mesh` 网格模型、基岩版粒子与 MoLang（Billboard 与 3D 模型粒子）、OBB 部位选择/战斗/碰撞/服务端同步、GeckoLib 关键帧技能和模型方块，并包含 0.4.1 之后针对这些基础功能的修复与改进；不含完整版的基岩附加包运行时（原样加载基岩资源包/行为包/`.mcpack`/`.mcaddon`、Script API、附加包实体/物品/方块/世界生成等）。
 - **共用标识**：Lite 版与完整版使用相同的模组 ID（`kltyton_bedrock_runtime`）、Java 包名（`com.kltyton.bedrockruntime`）、CurseForge 项目页和 Maven 产物名，版本号以 `-lite` 结尾。Lite 版与完整版二选一安装，不要同时放入 `mods/`。
 
 ## 从哪里开始
