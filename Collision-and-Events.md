@@ -93,12 +93,13 @@ Attack callbacks receive `ObbAttackContext`. Use `vanillaAttack()` / `obbContact
 
 ```java
 var snapshot = ObbServerGeometry.snapshot(entity);
+var pose = ObbServerGeometry.poseSnapshot(entity);
 var hit = ObbServerGeometry.raycast(entity, from, to);
 ```
 
-`ObbServerGeometry` is in `com.kltyton.bedrockruntime.api.geometry.query`. `entity` is the queried entity, and `from`/`to` are world-space `Vec3` segment endpoints. Snapshot parts expose their bone state, geometry, bounds, transforms and world vertices.
+`ObbServerGeometry` is in `com.kltyton.bedrockruntime.api.geometry.query`. `entity` is the queried entity, and `from`/`to` are world-space `Vec3` segment endpoints. Snapshot parts expose their bone state, geometry, bounds, transforms and world vertices. `poseSnapshot(entity)` returns an immutable `ModelPoseSnapshot` with bone/locator world matrices, bone velocities, and `PoseAuthoritySource` (`SERVER_EVALUATED` when `ServerAnimatedEntity` is active, or automatic `CLIENT_SYNCED` fallback).
 
-The server queries recent client-produced poses. Without a rendering reporter, or after the 40-tick freshness window, a snapshot can be absent. The server validates tracking, registered keys, finite transforms, bounds and report budgets. Your mod still authorizes damage, skill activation and other gameplay from server-owned state.
+For client-assisted `BoneHitboxEntity` instances, the server queries recent client-produced poses (40-tick freshness window) and validates tracking, registered keys, finite transforms, bounds and report budgets. For dedicated-server authoritative poses, keyframes, Bone Sockets, spatial indexing (`SpatialHashGrid` + `ObbBvhTree`), vanilla mob OBB platform navigation/carrying, and optional XPBD ragdolls, see [Server pose, sockets & physics](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics). Your mod still authorizes damage, skill activation and other gameplay from server-owned state.
 
 For exact `poly_mesh` lookup on the server, register model data and bind the entity type as described in [Models](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models).
 
@@ -122,4 +123,4 @@ Append `GeoKeyframeSkillClientBridge.forward(event)` to your existing GeckoLib c
 
 The server deduplicates reports from multiple tracking clients. Authorize opening markers against your server skill state with `kltyton_bedrock_runtime$acceptGeoKeyframeSkill`. Release resources or temporary groups your handler owns during `END` and `CANCEL`.
 
-See [registration, synchronization and events](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/server_sync_api.md) for custom codecs, reporter selection and complete keyframe contexts.
+See [registration, synchronization and events](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/server_sync_api.md) for custom codecs, reporter selection and complete keyframe contexts.

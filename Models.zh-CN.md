@@ -141,4 +141,9 @@ flowchart LR
 
 增强网格可参与精确射线和部位选择；实体运动碰撞仍使用 OBB。只注册渲染模型并不等于授权服务端玩法动作，应按[碰撞与事件](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events.zh-CN)中的实体与部位契约接入。
 
-平台无关的模型/姿势类型及静态分组规则见[完整扩展说明](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/animation/extensions.md)。
+## 服务端资产注册与 GPU 实例化（`0.5.0-lite`）
+
+- **服务端基岩资产**：通过数据包（`data/<namespace>/`）或 `ServerBedrockAssetRegistry` 注册 `.geo.json` 与 `.animation.json`，让 `ServerAnimatedEntity` 直接在服务端求值并支持 `/reload` 热切换动画——详见[服务端姿态、挂点与物理](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN)。
+- **GPU 实例化、骨骼蒙皮与 OIT**：使用 `SkinnedMeshCompiler` 编译 `BedrockModelAsset` 并通过 `GpuInstanceBatcher` 提交合批（适配 26.3 Renderpearl Vulkan/OpenGL + OIT、26.2 Blaze3D `GpuDevice` 及 1.20.1–26.1.2 OpenGL 3.2 Core，光影模式下自动回退 CPU）——详见[GPU 渲染与 OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT.zh-CN)。
+
+平台无关的模型/姿势类型及静态分组规则见[完整扩展说明](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/animation/extensions.md)。

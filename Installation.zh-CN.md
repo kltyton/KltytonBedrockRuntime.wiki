@@ -16,7 +16,7 @@
 
 ## 完整版与 Lite 版
 
-- **Lite 版（`0.5.0-lite`）**：只需要基础库 API（动画图、Tree/Baked/`poly_mesh`、基岩粒子与 MoLang、OBB 部位选择/碰撞、关键帧技能、模型方块），不需要基岩附加包运行时时推荐选用。
+- **Lite 版（`0.5.0-lite`）**：只需要基础库 API（动画图、状态机与同步组、IK/约束/程序化/重定向、Tree/Baked/`poly_mesh`、GPU 实例化/蒙皮/OIT、服务端权威姿态与关键帧、Bone Socket、求值 LOD、基岩粒子与 MoLang、OBB 部位选择/碰撞/生物平台寻路、关键帧技能、模型方块与可选 XPBD Ragdoll），不需要基岩附加包运行时时推荐选用。
 - **二选一安装**：两个版本共用模组 ID `kltyton_bedrock_runtime` 与同一个 CurseForge 项目页，只能安装其中一个，不可同时放入 `mods/`。
 
 ## 玩家安装步骤

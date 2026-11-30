@@ -6,7 +6,7 @@
 
 **GeckoLib 是必需前置。** KBR 扩展其资源与渲染生态，需安装 Minecraft/加载器目标对应的版本，不能随意混用 GeckoLib 大版本。
 
-KBR 提供运行 API。新生物、动画分层和制作好的粒子效果来自接入模组及其资源。**KBR Lite（`0.5.0-lite`）**仅包含这些基础库 API（动画图、Tree/Baked/`poly_mesh`、基岩粒子与 MoLang、OBB 部位选择与碰撞、关键帧技能、模型方块），不含基岩附加包运行时。Lite 版与完整版共用模组 ID `kltyton_bedrock_runtime`，请二选一安装。
+KBR 提供运行 API。新生物、动画分层和制作好的粒子效果来自接入模组及其资源。**KBR Lite（`0.5.0-lite`）**包含完整基础库 API（动画图、状态机与同步组、IK/约束/程序化/重定向、Tree/Baked/`poly_mesh`、GPU 实例化/蒙皮/OIT、服务端姿态与权威关键帧、Bone Socket、求值 LOD、基岩粒子与 MoLang、OBB 部位选择/碰撞/生物平台寻路、关键帧技能、模型方块与可选 XPBD Ragdoll），不含基岩附加包运行时。Lite 版与完整版共用模组 ID `kltyton_bedrock_runtime`，请二选一安装。
 
 不包含可视化粒子编辑器，也不需要为了提供已整合的运行能力而安装参考项目的旧版 Mod JAR。
 
@@ -34,7 +34,7 @@ KBR 提供运行 API。新生物、动画分层和制作好的粒子效果来自
 
 网格射线和运动碰撞是两个职责：增强 `poly_mesh` 可以提供真实三角形命中，运动仍使用 OBB。需要服务端精确网格查询时，应注册模型数据和实体绑定。
 
-服务端几何来自近期客户端姿态；空快照表示当前没有可用上报。技能和伤害仍需服务端自身状态授权。
+对客户端辅助路径（`BoneHitboxEntity`），服务端几何来自近期客户端姿态，空快照表示当前没有可用上报；从 `0.5.0-lite` 起，接入 `ServerAnimatedEntity` 的实体可直接在服务端求值骨骼、OBB 与权威关键帧而无需客户端上报，详见[服务端姿态、挂点与物理](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN)。技能和伤害仍需服务端自身状态授权。
 
 ## 版本与迁移
 
@@ -48,6 +48,6 @@ Minecraft 26.x 使用 `Identifier`，1.21.1 使用 `ResourceLocation.fromNamespa
 
 ## 许可与来源
 
-KBR 使用 LGPL-3.0-only。GeckoLib 保持为外部依赖；ParticleStorm 与 ThreeDimensionParticle 提供粒子运行相关参考，mochafloats 提供经粒子路径适配的 MIT 许可词法、语法和解释器源码；模型概念及动画工作也保留对 SimpleBedrockModel 和 MAE 的鸣谢。
+KBR 使用 LGPL-3.0-only。GeckoLib 保持为外部依赖；ParticleStorm 与 ThreeDimensionParticle 提供粒子运行相关参考，mochafloats 提供同时驱动粒子 MoLang 与服务端纯 Java 动画 MoLang 的 MIT 许可词法、语法和解释器源码；模型概念及动画工作也保留对 SimpleBedrockModel 和 MAE 的鸣谢。
 
-详见[来源与许可证说明](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/dependencies/animation-models.md)和[项目许可证](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/LICENSE)。
+详见[来源与许可证说明](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/dependencies/animation-models.md)和[项目许可证](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/LICENSE)。

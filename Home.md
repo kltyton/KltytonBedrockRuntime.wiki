@@ -19,6 +19,8 @@
 | Load polygon models or declare static geometry | [Models and poly_mesh](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models) |
 | Create billboard and model particles | [Particles and Molang](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Particles) |
 | Register body parts, handle contacts or query hits | [Collision and events](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events) |
+| Evaluate server poses/keyframes, Bone Sockets, mob OBB platforms or XPBD ragdolls | [Server pose, sockets & physics](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics) |
+| Batch models with GPU instancing, skeletal skinning or 26.3 OIT | [GPU rendering & OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT) |
 | Opt players into part OBBs | [Player part OBBs](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In) |
 | Build model-derived block shapes | [Block geometry](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry) |
 | Resolve resource or integration mistakes | [FAQ](https://github.com/kltyton/KltytonBedrockRuntime/wiki/FAQ) |
@@ -42,6 +44,6 @@ Particles are client visual effects. Collision, damage and skill rules belong to
 ## Project links
 
 - [Source and issue tracker](https://github.com/kltyton/KltytonBedrockRuntime)
-- [Complete API reference notes](https://github.com/kltyton/KltytonBedrockRuntime/tree/main/docs)
+- [Complete Lite API reference notes](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite/docs)
 - [Development examples](https://github.com/kltyton/KltytonBedrockRuntime/tree/main/examples)
 - [License](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/LICENSE)

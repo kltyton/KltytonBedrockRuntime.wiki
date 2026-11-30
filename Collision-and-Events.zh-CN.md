@@ -93,12 +93,13 @@ BoneHitboxEvents.registerPlayerPartHurt(context ->
 
 ```java
 var snapshot = ObbServerGeometry.snapshot(entity);
+var pose = ObbServerGeometry.poseSnapshot(entity);
 var hit = ObbServerGeometry.raycast(entity, from, to);
 ```
 
-`ObbServerGeometry` 位于 `com.kltyton.bedrockruntime.api.geometry.query`。`entity` 是被查询实体，`from`/`to` 是世界空间 `Vec3` 线段端点。快照中的部位暴露骨骼状态、几何、边界、变换和世界顶点。
+`ObbServerGeometry` 位于 `com.kltyton.bedrockruntime.api.geometry.query`。`entity` 是被查询实体，`from`/`to` 是世界空间 `Vec3` 线段端点。快照中的部位暴露骨骼状态、几何、边界、变换和世界顶点；`poseSnapshot(entity)` 返回不可变 `ModelPoseSnapshot`，包含骨骼/Locator 世界矩阵、骨骼速度与来源标记 `PoseAuthoritySource`（启用 `ServerAnimatedEntity` 时为 `SERVER_EVALUATED`，否则自动回退 `CLIENT_SYNCED`）。
 
-服务端查询的是近期客户端姿态。没有渲染上报者或超过 40 tick 新鲜度窗口时，快照可能不存在。服务端会校验追踪关系、注册键、有限变换、范围及上报预算；伤害、技能启动等玩法仍由使用方根据服务端状态授权。
+对客户端辅助路径（`BoneHitboxEntity`），服务端查询近期客户端姿态（40 tick 新鲜度窗口）并校验追踪关系、注册键、有限变换、范围及上报预算。若需要专用服权威骨骼/关键帧求值、Bone Socket、OBB 空间索引（`SpatialHashGrid` + `ObbBvhTree`）、原版生物 OBB 平台寻路/承载及可选 XPBD Ragdoll，见[服务端姿态、挂点与物理](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN)。伤害、技能启动等玩法仍由使用方根据服务端状态授权。
 
 需要服务端精确 `poly_mesh` 查询时，按[模型](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models.zh-CN)页面注册模型数据并绑定实体类型。
 
@@ -122,4 +123,4 @@ stateDiagram-v2
 
 多个追踪客户端的上报会在服务端去重。使用 `kltyton_bedrock_runtime$acceptGeoKeyframeSkill` 将开始 marker 与服务端技能状态对应；在 `END`、`CANCEL` 中释放自己持有的资源或临时组。
 
-自定义 codec、上报者选择和完整关键帧上下文见[注册、同步与事件参考](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/server_sync_api.md)。
+自定义 codec、上报者选择和完整关键帧上下文见[注册、同步与事件参考](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/server_sync_api.md)。

@@ -19,6 +19,8 @@
 | 使用多边形模型或声明静态结构 | [模型与 poly_mesh](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Models.zh-CN) |
 | 制作 Billboard 与模型粒子 | [粒子与 MoLang](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Particles.zh-CN) |
 | 注册部位、处理接触和射线查询 | [碰撞与事件](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events.zh-CN) |
+| 服务端骨骼/关键帧求值、Bone Socket、OBB 生物寻路或 XPBD Ragdoll | [服务端姿态、挂点与物理](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN) |
+| 使用 GPU 实例化合批、骨骼蒙皮或 26.3 OIT | [GPU 渲染与 OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT.zh-CN) |
 | 为玩家显式接入部位 OBB | [玩家部位 OBB](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Player-OBB-Opt-In) |
 | 从模型生成方块形状 | [方块几何](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Block-Geometry.zh-CN) |
 | 排查资源与接入问题 | [常见问题](https://github.com/kltyton/KltytonBedrockRuntime/wiki/FAQ.zh-CN) |
@@ -42,6 +44,6 @@ GeckoLib 仍是必需依赖，KBR 不内嵌另一份 GeckoLib。增强图与模�
 ## 项目资料
 
 - [源码与问题反馈](https://github.com/kltyton/KltytonBedrockRuntime)
-- [完整 API 参考说明](https://github.com/kltyton/KltytonBedrockRuntime/tree/main/docs)
+- [完整 Lite API 参考说明](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite/docs)
 - [开发示例](https://github.com/kltyton/KltytonBedrockRuntime/tree/main/examples)
 - [许可证](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/LICENSE)

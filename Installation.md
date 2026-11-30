@@ -16,7 +16,7 @@ Use the exact Minecraft/loader pair shown on the file. The GeckoLib column lists
 
 ## Standard vs. Lite
 
-- **Lite (`0.5.0-lite`)**: Recommended when you only need KBR's core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, model blocks) without the Bedrock add-on runtime.
+- **Lite (`0.5.0-lite`)**: Recommended when you only need KBR's core library APIs (animation graphs, state machines/sync groups, IK/constraints/procedural/retargeting, Tree/Baked/`poly_mesh`, GPU instancing/skinning/OIT, server pose & authoritative keyframes, Bone Sockets, evaluation LOD, Bedrock particles/Molang, OBB selection/collision/mob platform navigation, keyframe skills, model blocks, and optional XPBD ragdoll) without the Bedrock add-on runtime.
 - **Same mod ID**: Both editions share `kltyton_bedrock_runtime` and live on the same CurseForge project page. Install either Lite or the full edition — never both at once.
 
 ## Player installation

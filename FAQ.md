@@ -6,7 +6,7 @@
 
 **GeckoLib is required.** KBR extends its resource and renderer ecosystem. Install the release belonging to your Minecraft/loader target, not an arbitrary GeckoLib major version.
 
-KBR supplies runtime APIs. New creatures, animation layers and authored particle effects come from the integrating mod or its resources. **KBR Lite (`0.5.0-lite`)** ships only these core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, and model blocks) without the Bedrock add-on runtime. Lite and full share the mod ID `kltyton_bedrock_runtime` — install only one.
+KBR supplies runtime APIs. New creatures, animation layers and authored particle effects come from the integrating mod or its resources. **KBR Lite (`0.5.0-lite`)** ships the full core library APIs (animation graphs, state machines/sync groups, IK/constraints/procedural/retargeting, Tree/Baked/`poly_mesh`, GPU instancing/skinning/OIT, server pose/keyframes, Bone Sockets, LOD, Bedrock particles/Molang, OBB selection/collision/mob platform navigation, keyframe skills, model blocks, and optional XPBD ragdoll) without the Bedrock add-on runtime. Lite and full share the mod ID `kltyton_bedrock_runtime` — install only one.
 
 The visual particle editor is not included. You do not need to install donor projects' old-version mod JARs to supply KBR's integrated runtime.
 
@@ -34,7 +34,7 @@ For part queries, implement `BoneHitboxEntity` and register matching selectors. 
 
 Mesh ray selection and movement collision are separate: enhanced `poly_mesh` can provide triangle hits, while motion uses OBBs. Register server model data/entity bindings when exact mesh lookup is needed.
 
-Server geometry is based on recent client poses. An empty snapshot means no current report is available. Skills and damage still need server-owned authorization.
+For client-assisted `BoneHitboxEntity` instances, server geometry is based on recent client poses, so an empty snapshot means no current report is available. Starting in `0.5.0-lite`, entities that opt into `ServerAnimatedEntity` evaluate poses, OBBs, and authoritative keyframes directly on the server without requiring any client reporter — see [Server pose, sockets & physics](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics). Skills and damage still need server-owned authorization.
 
 ## Versions and migration
 
@@ -48,6 +48,6 @@ Use the [issue tracker](https://github.com/kltyton/KltytonBedrockRuntime/issues)
 
 ## License and source acknowledgements
 
-KBR is LGPL-3.0-only. GeckoLib remains an external dependency. ParticleStorm and ThreeDimensionParticle provide particle-runtime reference work; mochafloats provides MIT-licensed lexer/parser/interpreter sources adapted for the particle path. SimpleBedrockModel's model concepts and MAE's animation work are also acknowledged.
+KBR is LGPL-3.0-only. GeckoLib remains an external dependency. ParticleStorm and ThreeDimensionParticle provide particle-runtime reference work; mochafloats provides MIT-licensed lexer/parser/interpreter sources powering both particle Molang and pure-Java server animation Molang. SimpleBedrockModel's model concepts and MAE's animation work are also acknowledged.
 
-See the [source and license notes](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/docs/dependencies/animation-models.md) and [project license](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/LICENSE).
+See the [source and license notes](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/dependencies/animation-models.md) and [project license](https://github.com/kltyton/KltytonBedrockRuntime/blob/main/LICENSE).
