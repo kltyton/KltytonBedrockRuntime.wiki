@@ -6,7 +6,7 @@
 
 **GeckoLib is required.** KBR extends its resource and renderer ecosystem. Install the release belonging to your Minecraft/loader target, not an arbitrary GeckoLib major version.
 
-KBR supplies runtime APIs. New creatures, animation layers and authored particle effects come from the integrating mod or its resources. **KBR Lite (`0.4.5-lite`)** ships only these core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, and model blocks) without the Bedrock add-on runtime. Lite and full share the mod ID `kltyton_bedrock_runtime` — install only one.
+KBR supplies runtime APIs. New creatures, animation layers and authored particle effects come from the integrating mod or its resources. **KBR Lite (`0.5.0-lite`)** ships only these core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, and model blocks) without the Bedrock add-on runtime. Lite and full share the mod ID `kltyton_bedrock_runtime` — install only one.
 
 The visual particle editor is not included. You do not need to install donor projects' old-version mod JARs to supply KBR's integrated runtime.
 

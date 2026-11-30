@@ -16,7 +16,7 @@ Use the exact Minecraft/loader pair shown on the file. The GeckoLib column lists
 
 ## Standard vs. Lite
 
-- **Lite (`0.4.5-lite`)**: Recommended when you only need KBR's core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, model blocks) without the Bedrock add-on runtime.
+- **Lite (`0.5.0-lite`)**: Recommended when you only need KBR's core library APIs (animation graphs, Tree/Baked/`poly_mesh`, Bedrock particles/Molang, OBB part selection/collision, keyframe skills, model blocks) without the Bedrock add-on runtime.
 - **Same mod ID**: Both editions share `kltyton_bedrock_runtime` and live on the same CurseForge project page. Install either Lite or the full edition — never both at once.
 
 ## Player installation
@@ -26,7 +26,7 @@ Use the exact Minecraft/loader pair shown on the file. The GeckoLib column lists
 3. On Fabric, also install Fabric API and Forge Config API Port.
 4. Add the regular KBR JAR (full or `-lite`) and the mod that uses it. For multiplayer, follow that mod's installation requirements for both the client and server.
 
-A regular filename looks like `kltyton_bedrock_runtime-neoforge-26.3-0.4.5-lite.jar`. Do not put common API, source or Javadoc artifacts into `mods/`.
+A regular filename looks like `kltyton_bedrock_runtime-neoforge-26.3-0.5.0-lite.jar`. Do not put common API, source or Javadoc artifacts into `mods/`.
 
 KBR provides a runtime and APIs. The integrating mod supplies its entities, models, animation choices and effects; installing the library cannot infer new animation layers for every other mod.
 
