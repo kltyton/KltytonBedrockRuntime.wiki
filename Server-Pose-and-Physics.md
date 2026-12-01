@@ -2,7 +2,7 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN) · [Home](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home)
 
-Starting in **`0.5.0-lite`**, KBR can evaluate Bedrock skeleton poses, Molang expressions, authoritative keyframes, Bone Sockets, OBB platform navigation, and optional XPBD ragdolls directly on the server without requiring any rendering client.
+In **`0.5.1-lite`**, KBR evaluates Bedrock skeleton poses, Molang expressions, authoritative keyframes, Bone Sockets, OBB platform navigation, native model physics, and optional XPBD ragdolls directly on the server without requiring any rendering client.
 
 ## Server-authoritative skeletal evaluation
 
@@ -99,6 +99,12 @@ Ragdolls.setMaxActivePerLevel(16);
 Ragdolls.applyImpulse(entity, "torso", new Vec3(0.0, 8.0, 4.0), hitPos);
 ```
 
-`RagdollDefinition.fromModel(asset)` can synthesize a default rig from a `BedrockModelAsset`, or you can define custom bodies and ball-socket/hinge joints with `RagdollDefinition.builder(...)`. `RagdollXpbdSolver` probes world blocks and OBBs, automatically sleeps settled ragdolls, and wakes them on impulses.
+`RagdollDefinition.fromModel(asset)` can synthesize a default rig from a `BedrockModelAsset`, or you can define custom bodies and ball-socket/hinge joints with `RagdollDefinition.builder(...)`. `RagdollXpbdSolver` probes world blocks and OBBs, automatically sleeps settled ragdolls with multi-island hysteresis, and wakes them on impulses.
+
+## Large-scale server animation, native physics and ecosystem contracts (`0.5.1-lite`)
+
+- **Server animation & collision throughput**: `DirtyBoneTracker` (dirty-bone propagation), `SharedPoseCache` (safe pose sharing across identical animation states), `CompiledAnimationClip` (precompiled SoA tracks), constant-folded and cached Molang expressions, `BoneDependencyMask`, SAH-adaptive `ObbBvhTree`, `CollisionQueryBatcher`, lag-compensated `PoseHistoryBuffer`, immutable-input `ParallelPoseEvaluator`, `TickBudgetScheduler`, consumer-aware LOD scheduling, and `ServerClientParityVerifier`.
+- **Minecraft-native model physics**: 4-point `PersistentContactManifold` with warm starting (`ObbSequentialImpulseSolver`), `RotationalCcdSolver` (continuous collision for fast-rotating bones/weapons), 6-DOF `MovingReferenceFrame`, `ArticulatedCollisionSolver`, `BoneSurfaceVelocity`, per-part `ObbCollisionMaterial` (friction and explicit restitution rebound), `DestructibleModelParts` (live bone/OBB destruction and restore synchronized across collision, ray queries, and carrying), `DynamicCompoundShape`, `NavigationClearanceCalculator`, and `HybridCollisionResolver`.
+- **Zero-hard-dependency ecosystem contracts**: Shared `api.interop` (`CoordinateConvention`, `PoseQueryContract`, `SocketContract`, `KeyframeEventContract` with phase- and locator-aware deduplication, `MolangBridgeContract`), `api.metrics` (`RuntimeMetrics`), and `api.capability` (`KbrCapabilities`).
 
 See [Registration, sync and events](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/server_sync_api.md) for the complete server API reference.

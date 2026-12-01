@@ -141,9 +141,10 @@ flowchart LR
 
 An enhanced mesh can participate in precise ray and part-selection queries. Entity movement remains an OBB collision path. Registering a rendered model alone does not authorize a server gameplay action; use the appropriate entity/part contracts in [Collision and events](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events).
 
-## Server asset registry and GPU instancing (`0.5.0-lite`)
+## Automatic `_e.png` emissive overlays, server assets and GPU rendering (`0.5.1-lite`)
 
+- **Automatic `poly_mesh` `_e.png` emissive overlay**: When a companion `<texture>_e.png` exists alongside a `poly_mesh` model's diffuse texture, KBR Lite renders it automatically as a fullbright emissive overlay pass on entities, held items, and dropped items across all 10 targets (with explicit configuration and opt-out support; refreshed on `F3+T`).
 - **Server-side Bedrock assets**: Register `.geo.json` and `.animation.json` via datapacks (`data/<namespace>/`) or `ServerBedrockAssetRegistry` so `ServerAnimatedEntity` can evaluate skeletons directly on the server and hot-swap clips on `/reload` — see [Server pose, sockets & physics](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics).
-- **GPU instancing, skinning and OIT**: Compile `BedrockModelAsset` geometry with `SkinnedMeshCompiler` and submit batches through `GpuInstanceBatcher` (26.3 Renderpearl Vulkan/OpenGL + Wavelet OIT, 26.2 Blaze3D `GpuDevice`, and OpenGL 3.2 Core on 1.20.1–26.1.2, with automatic CPU fallback under shaderpacks) — see [GPU rendering & OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT).
+- **GPU-driven rendering, skinning and OIT**: Compile `BedrockModelAsset` geometry with `SkinnedMeshCompiler` / `SkinnedMeshLodGenerator` and submit batches through `GpuInstanceBatcher` / `DecoupledRenderPipeline` (frustum & Hi-Z culling, compaction, indirect multi-draw, fullbright GPU `EMISSIVE`, 26.3 Renderpearl Vulkan/OpenGL + Wavelet OIT, 26.2 Blaze3D `GpuDevice`, and OpenGL 3.2/4.3 on 1.20.1–26.1.2, with automatic CPU fallback under shaderpacks) — see [GPU rendering & OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT).
 
 The [extension reference](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/animation/extensions.md) covers the neutral model/pose types and static-group rules.

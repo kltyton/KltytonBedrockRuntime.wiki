@@ -155,13 +155,14 @@ Positions use GeckoLib model pixels; rotation channels use radians with ZYX comp
 
 Do not retain a runtime-owned output after the next evaluation, share a runtime between entities, or store instance clocks on shared bones. Capture game data in `captureGraphParameters`. Graph sampling does not fire sound, particle or custom keyframe events; native GeckoLib handlers remain responsible.
 
-## State machines, IK, constraints, procedural and retargeting (`0.5.0-lite`)
+## State machines, IK, constraints, procedural, retargeting and advanced runtime (`0.5.1-lite`)
 
-`0.5.0-lite` adds pure-Java animation subsystems that work alongside animation graphs on both client and server:
+`0.5.1-lite` provides pure-Java animation subsystems that work alongside animation graphs on both client and server:
 
 - **State machines and sync groups** (`animation.statemachine`, `animation.sync`): `StateMachineDefinition` / `StateMachineJsonParser` / `StateMachineRuntime` support guarded parameter/trigger transitions, `AnyState` (`"*"`) high-priority interrupts, and linear/Hermite cross-fades; `SyncGroupRuntime` locks normalized cycle phases across locomotion clips via `SyncMarker` footstep markers.
 - **IK and bone constraints** (`animation.ik`, `animation.constraint`): `TwoBoneIkSolver` (analytical two-bone + pole vector), `FabrikSolver` (multi-bone chains), `AimIkSolver` (weighted look-at), and `ConstraintPipeline` (`BoneConstraint` Hinge, Swing-Twist, Parent, and Copy constraints).
 - **Procedural animation and cross-rig retargeting** (`animation.procedural`, `animation.retarget`): `ProceduralPosePipeline` (`SpringDamperBoneChain`, `InertiaLagModifier`, `FootLockProcessor`, automatically registering `ModelConsumer.PROCEDURAL`) and `PoseRetargeter` (`SkeletonProfile` + `RetargetMap` with proportional translation scaling).
-- **Evaluation LOD** (`animation.lod`): `EvaluationLodPolicy` and `EntityLodScheduler` (`L0_FULL` to `L3_DORMANT`) throttle distant non-combat rigs while protecting active combat entities at `L0_FULL`.
+- **Evaluation LOD** (`animation.lod`): `EvaluationLodPolicy` and `EntityLodScheduler` (`L0_FULL` to `L3_DORMANT`) throttle distant non-combat rigs while protecting active combat and actively consumed entities at `L0_FULL`.
+- **Advanced animation runtime**: `Inertializer` (inertialization transitions without double-sampling), `DistanceMatcher` (distance-matched clip playback), `StrideWarper` / `OrientationWarper` / `SlopeWarper`, `LayeredAnimationGraph` (multi-layer graph with bone masks), `AnimationMontage` / `MontagePlayer` (sectioned action montage injection and interruption), `PoseCacheNode`, `CompiledAnimationGraph` (flattened execution plan), hot-reloadable standalone `animation_graphs/*.json` (`AnimationGraphAssetRegistry`), and optional pure-visual `GpuAnimationSampler`.
 
-See the [full extension reference](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/animation/extensions.md) for value-kind validation, composition order, velocity lifetime, and `0.5.0-lite` subsystem details.
+See the [full extension reference](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/animation/extensions.md) for value-kind validation, composition order, velocity lifetime, and `0.5.1-lite` subsystem details.

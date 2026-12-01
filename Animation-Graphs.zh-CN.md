@@ -155,13 +155,14 @@ flowchart LR
 
 不要跨下一次求值保留运行时自有输出，不要跨实体共享运行实例，也不要把实例时钟存入共享骨骼。在 `captureGraphParameters` 中捕获游戏状态。姿势采样不会派发声音、粒子或自定义关键帧事件；这些仍由原生 GeckoLib handler 负责。
 
-## 状态机、IK、约束、程序化动画与重定向（`0.5.0-lite`）
+## 状态机、IK、约束、程序化动画、重定向与高级动画运行时（`0.5.1-lite`）
 
-`0.5.0-lite` 新增了客户端与服务端通用的纯 Java 动画子系统，可与动画图协同使用：
+`0.5.1-lite` 提供客户端与服务端通用的纯 Java 动画子系统，可与动画图协同使用：
 
 - **动画状态机与同步组**（`animation.statemachine`、`animation.sync`）：`StateMachineDefinition` / `StateMachineJsonParser` / `StateMachineRuntime` 支持参数/触发器条件跳转、`AnyState`（`"*"`）高优先级打断及线性/Hermite 交叉淡入；`SyncGroupRuntime` 通过 `SyncMarker` 脚步标记锁定循环动作相位。
 - **IK 与骨骼约束**（`animation.ik`、`animation.constraint`）：解析双骨 `TwoBoneIkSolver`（带极向量）、多骨链 `FabrikSolver`、加权瞄准 `AimIkSolver`，以及 `ConstraintPipeline`（铰链、Swing-Twist、父级与复制变换约束）。
 - **程序化动画与骨骼重定向**（`animation.procedural`、`animation.retarget`）：`ProceduralPosePipeline`（`SpringDamperBoneChain`、`InertiaLagModifier`、`FootLockProcessor`，自动声明 `ModelConsumer.PROCEDURAL`）与异构骨架比例缩放重定向 `PoseRetargeter`（`SkeletonProfile` + `RetargetMap`）。
-- **分层求值 LOD**（`animation.lod`）：`EvaluationLodPolicy` 与 `EntityLodScheduler`（`L0_FULL` 至 `L3_DORMANT`）按距离和可见性降频，并保护战斗实体保持 `L0_FULL`。
+- **分层求值 LOD**（`animation.lod`）：`EvaluationLodPolicy` 与 `EntityLodScheduler`（`L0_FULL` 至 `L3_DORMANT`）按距离、可见性与实际消费者降频，并保护战斗实体保持 `L0_FULL`。
+- **高级动画运行时**：支持惯性过渡（`Inertializer`）、距离匹配（`DistanceMatcher`）、步幅/朝向/斜坡变形（`StrideWarper` / `OrientationWarper` / `SlopeWarper`）、多层动画图与骨骼遮罩（`LayeredAnimationGraph`）、动作蒙太奇插播与打断（`AnimationMontage` / `MontagePlayer`）、共享节点缓存（`PoseCacheNode`）、预编译执行计划（`CompiledAnimationGraph`）、可热重载独立 `animation_graphs/*.json`（`AnimationGraphAssetRegistry`）以及可选纯视觉 `GpuAnimationSampler`。
 
-值类型校验、组合顺序、速度生命周期与 `0.5.0-lite` 扩展细节详见[完整扩展说明](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/animation/extensions.md)。
+值类型校验、组合顺序、速度生命周期与 `0.5.1-lite` 扩展细节详见[完整扩展说明](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/animation/extensions.md)。

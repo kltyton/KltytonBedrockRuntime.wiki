@@ -6,7 +6,7 @@
 
 **GeckoLib is required.** KBR extends its resource and renderer ecosystem. Install the release belonging to your Minecraft/loader target, not an arbitrary GeckoLib major version.
 
-KBR supplies runtime APIs. New creatures, animation layers and authored particle effects come from the integrating mod or its resources. **KBR Lite (`0.5.0-lite`)** ships the full core library APIs (animation graphs, state machines/sync groups, IK/constraints/procedural/retargeting, Tree/Baked/`poly_mesh`, GPU instancing/skinning/OIT, server pose/keyframes, Bone Sockets, LOD, Bedrock particles/Molang, OBB selection/collision/mob platform navigation, keyframe skills, model blocks, and optional XPBD ragdoll) without the Bedrock add-on runtime. Lite and full share the mod ID `kltyton_bedrock_runtime` — install only one.
+KBR supplies runtime APIs. New creatures, animation layers and authored particle effects come from the integrating mod or its resources. **KBR Lite (`0.5.1-lite`)** ships the full core library APIs (animation graphs, inertialization/warping/montages, state machines/sync groups, IK/constraints/procedural/retargeting, Tree/Baked/`poly_mesh` with automatic `_e.png` emissive overlays, GPU-driven entity rendering/skinning/OIT, server pose/keyframes, Bone Sockets, LOD, Bedrock particles/Molang, OBB selection/collision/materials/destructible parts/mob platform navigation, keyframe skills, model blocks, optional XPBD ragdoll, and shared `api.interop`/`api.metrics`/`api.capability` contracts) without the Bedrock add-on runtime. Lite and full share the mod ID `kltyton_bedrock_runtime` — install only one.
 
 The visual particle editor is not included. You do not need to install donor projects' old-version mod JARs to supply KBR's integrated runtime.
 
@@ -34,7 +34,7 @@ For part queries, implement `BoneHitboxEntity` and register matching selectors. 
 
 Mesh ray selection and movement collision are separate: enhanced `poly_mesh` can provide triangle hits, while motion uses OBBs. Register server model data/entity bindings when exact mesh lookup is needed.
 
-For client-assisted `BoneHitboxEntity` instances, server geometry is based on recent client poses, so an empty snapshot means no current report is available. Starting in `0.5.0-lite`, entities that opt into `ServerAnimatedEntity` evaluate poses, OBBs, and authoritative keyframes directly on the server without requiring any client reporter — see [Server pose, sockets & physics](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics). Skills and damage still need server-owned authorization.
+For client-assisted `BoneHitboxEntity` instances, server geometry is based on recent client poses, so an empty snapshot means no current report is available. Entities that opt into `ServerAnimatedEntity` evaluate poses, OBBs, and authoritative keyframes directly on the server without requiring any client reporter — see [Server pose, sockets & physics](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics). Skills and damage still need server-owned authorization.
 
 ## Versions and migration
 

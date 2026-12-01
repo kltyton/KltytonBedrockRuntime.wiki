@@ -1,16 +1,21 @@
-# GPU 模型实例化、骨骼蒙皮与 OIT
+# GPU 驱动实体渲染、骨骼蒙皮、OIT 与自发光层
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT.zh-CN) · [首页](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home.zh-CN)
 
-从 **`0.5.0-lite`** 起，`com.kltyton.bedrockruntime.client.render.gpu` 为全部十个目标提供可选的 GPU 实例化合批、4 骨骼线性混合蒙皮（LBS）及 26.3 加权混合顺序无关透明（OIT），并在光影模组启用时自动回退至 CPU 路径。
+在 **`0.5.1-lite`** 中，`com.kltyton.bedrockruntime.client.render.gpu` 为全部十个加载器目标提供完整的 GPU 驱动实体渲染管线——涵盖实例化合批、4 骨骼线性混合蒙皮（LBS）、视锥与 Hi-Z 遮挡剔除、可见实例压缩、间接多绘制命令生成、几何 LOD 选择、全亮 GPU `EMISSIVE` 渲染及 26.3 加权混合顺序无关透明（OIT），并在光影模组启用时自动安全回退至 CPU 路径。
 
 ## 公共管线与数据布局
 
 | 类型 | 职责 |
 | --- | --- |
 | `SkinnedMeshCompiler` / `SkinnedMeshData` | 将 `BedrockModelAsset` 编译为 56 字节交错顶点（位置、法线、UV、4 骨骼索引、4 权重） |
-| `BoneMatrixPaletteBuilder` | 将 3x4 仿射蒙皮矩阵打包为骨骼调色板，并提供同口径 CPU LBS 求值 |
-| `GpuInstanceBatcher` / `InstanceData` | 按 `InstancedBatchKey` 与 `GpuMaterialMode`（`SOLID`、`CUTOUT`、`TRANSLUCENT`、`TRANSLUCENT_OIT`）合批 64 字节实例数据 |
+| `SkinnedMeshLodGenerator` / `GpuLodSelector` | 生成多级几何 LOD 网格，并按相机距离与屏幕覆盖率选择渲染精度 |
+| `BoneMatrixPaletteBuilder` / `BonePalettePool` | 将 3x4 仿射蒙皮矩阵打包至零偏移池化骨骼调色板缓冲，并提供同口径 CPU LBS 求值 |
+| `PersistentGeometryBuffer` / `GpuResourceLifecycle` | 静态网格顶点/索引缓冲跨帧常驻显存，配合帧栅栏延迟释放与活跃显存字节统计 |
+| `GpuFrustumCuller` / `HiZOcclusionCuller` | 执行视锥平面剔除与支持反转 Z / 标准 Z 的 Hi-Z 深度金字塔遮挡剔除 |
+| `GpuInstanceCompactor` / `IndirectDrawCommandBuffer` | 压缩可见实例并生成 20 字节 `DrawElementsIndirectCommand` 批次，配合 `MaterialBatchSorter` 跨实体材质合批 |
+| `DecoupledRenderPipeline` | 将每帧渲染解耦为 Extraction -> Submission -> Drawing 三阶段不可变快照 |
+| `GpuInstanceBatcher` / `InstanceData` | 按 `InstancedBatchKey` 与 `GpuMaterialMode`（`SOLID`、`CUTOUT`、`TRANSLUCENT`、`TRANSLUCENT_OIT`、`EMISSIVE`）合批 64 字节实例数据 |
 | `GpuShaderConflictDetector` | 检测外部光影包（如 Iris）活动状态，必要时无缝让位给 CPU 回退渲染 |
 
 ```java
@@ -27,9 +32,13 @@ GpuInstanceBatcher.FlushStats stats = batcher.flush((batchKey, instances) -> ren
 
 | Minecraft 目标 | 后端实现 | 能力说明 |
 | --- | --- | --- |
-| **26.3**（Fabric / NeoForge） | `RenderpearlGpuModelBackend` | 原生适配 Renderpearl **Vulkan** 与 **OpenGL** `GpuDevice` / `RenderPass`，256 字节对齐 Uniform、4 槽零偏移 `GpuBuffer` 纹理缓冲环蒙皮，以及加权混合 OIT（`OitPipelineSet`） |
-| **26.2**（Fabric / NeoForge） | `GpuModelBackend` | 原生 Blaze3D `GpuDevice` 实例化（`stepRate = 1`）与零偏移 `TEXEL_BUFFER` 骨骼环蒙皮 |
-| **26.1.2 / 1.21.1 / 1.20.1**（Fabric / NeoForge / Forge） | `Gl33GpuModelBackend` | OpenGL 3.2 Core + `ARB_instanced_arrays` / `ARB_texture_buffer_object`（带显式扩展能力检测） |
+| **26.3**（Fabric / NeoForge） | `RenderpearlGpuModelBackend` | 原生适配 Renderpearl **Vulkan** 与 **OpenGL** `GpuDevice` / `RenderPass`，256 字节对齐 Uniform、零偏移 `BonePalettePool` 纹理缓冲环蒙皮、原生 `drawIndexedIndirect`、全亮 `EMISSIVE` 管线及加权混合 OIT（`OitPipelineSet`） |
+| **26.2**（Fabric / NeoForge） | `GpuModelBackend` | 原生 Blaze3D `GpuDevice` 实例化（`stepRate = 1`）、零偏移 `TEXEL_BUFFER` 骨骼环蒙皮与全亮 `EMISSIVE` 管线 |
+| **26.1.2 / 1.21.1 / 1.20.1**（Fabric / NeoForge / Forge） | `Gl33GpuModelBackend` | OpenGL 3.2 Core / 4.3 + `ARB_instanced_arrays` / `ARB_texture_buffer_object`（带显式扩展能力检测与可用时启用间接绘制） |
+
+## `poly_mesh` 可选 `_e.png` 自动全亮自发光层
+
+对于 GeckoLib `poly_mesh` 模型（涵盖实体、手持物品与掉落物），KBR Lite 在全部 10 个目标（GeckoLib 5 与 GeckoLib 4）上会自动探测同名伴生贴图 `<原贴图>_e.png`，并以全亮自发光渲染层叠加绘制。支持通过模型声明或 API 显式配置（含半透明自发光或显式关闭）；缺少 `_e.png` 时不产生额外绘制开销，并在 `F3+T` 资源重载时自动刷新。
 
 ## 光影兼容与回退
 

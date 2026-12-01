@@ -20,8 +20,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.5.0-lite'
-    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.5.0-lite'
+    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.5.1-lite'
+    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.5.1-lite'
 }
 ```
 
@@ -39,6 +39,7 @@ Declare the runtime dependency in your mod metadata as well. KBR's mod ID is `kl
 | Animation clips | `assets/examplemod/animations/actor.animation.json` | `assets/examplemod/geckolib/animations/actor.animation.json` |
 | Particle definition | `assets/examplemod/particle_definitions/spark.json` | Same |
 | Model-particle descriptor | `assets/examplemod/particle_models/spark_model.json` | Same |
+| Standalone animation graph | `assets/examplemod/animation_graphs/actor.json` (or `data/...`) | Same |
 
 Replace `examplemod` with your mod ID. Resource IDs passed to `EnhancedModels` contain the complete asset path, such as `examplemod:geckolib/models/actor.geo.json`.
 

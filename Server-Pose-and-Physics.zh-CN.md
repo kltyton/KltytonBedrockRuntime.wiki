@@ -2,7 +2,7 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN) · [首页](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home.zh-CN)
 
-从 **`0.5.0-lite`** 起，KBR 支持在无需任何客户端在线的情况下，直接在服务端求值基岩骨骼姿态、MoLang 表达式、权威动画关键帧、Bone Socket、OBB 平台寻路承载与可选 XPBD Ragdoll 物理。
+在 **`0.5.1-lite`** 中，KBR 支持在无需任何客户端在线的情况下，直接在服务端求值基岩骨骼姿态、MoLang 表达式、权威动画关键帧、Bone Socket、OBB 平台寻路承载、原生模型物理与可选 XPBD Ragdoll 物理。
 
 ## 服务端权威骨骼求值
 
@@ -99,6 +99,12 @@ Ragdolls.setMaxActivePerLevel(16);
 Ragdolls.applyImpulse(entity, "torso", new Vec3(0.0, 8.0, 4.0), hitPos);
 ```
 
-可使用 `RagdollDefinition.fromModel(asset)` 自动生成基础刚体骨架，或通过 `RagdollDefinition.builder(...)` 自定义刚体与球铰/铰链关节。`RagdollXpbdSolver` 会探测世界方块与 OBB 碰撞，静止后自动休眠，施加冲量时自动唤醒。
+可使用 `RagdollDefinition.fromModel(asset)` 自动生成基础刚体骨架，或通过 `RagdollDefinition.builder(...)` 自定义刚体与球铰/铰链关节。`RagdollXpbdSolver` 会探测世界方块与 OBB 碰撞，支持多岛休眠迟滞，静止后自动休眠并在施加冲量时自动唤醒。
+
+## 大规模服务端动画、原生模型物理与生态契约（`0.5.1-lite`）
+
+- **服务端动画与碰撞优化**：脏骨骼传播（`DirtyBoneTracker`）、相同动画状态安全共享（`SharedPoseCache`）、预编译连续内存 SoA 轨道（`CompiledAnimationClip`）、MoLang 常量折叠与表达式缓存、`BoneDependencyMask`、SAH 自适应 `ObbBvhTree`、`CollisionQueryBatcher`、延迟补偿历史快照（`PoseHistoryBuffer`）、基于不可变输入的并行求值（`ParallelPoseEvaluator`）、非关键计算帧预算调度（`TickBudgetScheduler`）、面向消费者的分层 LOD，以及双端一致性校验（`ServerClientParityVerifier`）。
+- **原生模型物理**：4 点 `PersistentContactManifold` 持久接触流形与 Warm Starting（`ObbSequentialImpulseSolver`）、高速旋转骨骼连续碰撞（`RotationalCcdSolver`）、6-DOF `MovingReferenceFrame` 移动参考系、多关节机械碰撞（`ArticulatedCollisionSolver`）、动态骨骼表面速度（`BoneSurfaceVelocity`）、逐部位物理材质（`ObbCollisionMaterial` 摩擦与显式弹性反弹）、可破坏部位（`DestructibleModelParts`，破坏与恢复即时同步至碰撞、射线与承载路径）、运行时组合形状（`DynamicCompoundShape`）、复杂体型寻路净空计算（`NavigationClearanceCalculator`）与 `HybridCollisionResolver` 混合碰撞。
+- **零硬依赖生态契约**：提供 `api.interop`（统一坐标语义、姿态采样、Socket、带阶段与挂点的 `KeyframeEventContract` 去重键及 MoLang 桥接）、`api.metrics`（`RuntimeMetrics` 统一统计）与 `api.capability`（`KbrCapabilities` 能力探测）。
 
 完整服务端接口详见[注册、同步与事件参考](https://github.com/kltyton/KltytonBedrockRuntime/blob/lite/docs/server_sync_api.md)。

@@ -16,7 +16,7 @@
 
 ## 完整版与 Lite 版
 
-- **Lite 版（`0.5.0-lite`）**：只需要基础库 API（动画图、状态机与同步组、IK/约束/程序化/重定向、Tree/Baked/`poly_mesh`、GPU 实例化/蒙皮/OIT、服务端权威姿态与关键帧、Bone Socket、求值 LOD、基岩粒子与 MoLang、OBB 部位选择/碰撞/生物平台寻路、关键帧技能、模型方块与可选 XPBD Ragdoll），不需要基岩附加包运行时时推荐选用。
+- **Lite 版（`0.5.1-lite`）**：只需要基础库 API（动画图、惯性过渡/运动变形/蒙太奇、状态机与同步组、IK/约束/程序化/重定向、带 `_e.png` 自动自发光层的 Tree/Baked/`poly_mesh`、GPU 驱动实体渲染/蒙皮/OIT、服务端权威姿态与关键帧、Bone Socket、求值 LOD、基岩粒子与 MoLang、OBB 部位选择/碰撞/物理材质/可破坏部位/生物平台寻路、关键帧技能、模型方块与可选 XPBD Ragdoll），不需要基岩附加包运行时时推荐选用。
 - **二选一安装**：两个版本共用模组 ID `kltyton_bedrock_runtime` 与同一个 CurseForge 项目页，只能安装其中一个，不可同时放入 `mods/`。
 
 ## 玩家安装步骤
@@ -26,7 +26,7 @@
 3. Fabric 还需安装 Fabric API 与 Forge Config API Port。
 4. 加入普通 KBR JAR（完整版或 `-lite` 版）和使用它的模组。多人游戏按内容模组要求配置客户端与服务端。
 
-普通文件名形如 `kltyton_bedrock_runtime-neoforge-26.3-0.5.0-lite.jar`。common API、源码包和 Javadoc 包不应放入 `mods/`。
+普通文件名形如 `kltyton_bedrock_runtime-neoforge-26.3-0.5.1-lite.jar`。common API、源码包和 Javadoc 包不应放入 `mods/`。
 
 KBR 提供运行能力和 API。实体、模型、动作选择及特效由接入模组提供；安装库本身不会推导出其他所有模组所需的动画分层。
 

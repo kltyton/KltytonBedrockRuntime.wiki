@@ -20,8 +20,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.5.0-lite'
-    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.5.0-lite'
+    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.5.1-lite'
+    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.5.1-lite'
 }
 ```
 
@@ -39,6 +39,7 @@ Lite 版使用相同的 Maven 组与产物名，版本号带 `-lite` 后缀（�
 | 动画片段 | `assets/examplemod/animations/actor.animation.json` | `assets/examplemod/geckolib/animations/actor.animation.json` |
 | 粒子定义 | `assets/examplemod/particle_definitions/spark.json` | 相同 |
 | 模型粒子描述 | `assets/examplemod/particle_models/spark_model.json` | 相同 |
+| 独立动画图资源 | `assets/examplemod/animation_graphs/actor.json`（或 `data/...`） | 相同 |
 
 将 `examplemod` 替换为自己的 modid。传给 `EnhancedModels` 的资源 ID 包含完整资源路径，例如 `examplemod:geckolib/models/actor.geo.json`。
 
