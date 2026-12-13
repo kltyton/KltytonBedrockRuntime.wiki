@@ -6,7 +6,7 @@
 
 **GeckoLib 是必需前置。** KBR 扩展其资源与渲染生态，需安装 Minecraft/加载器目标对应的版本，不能随意混用 GeckoLib 大版本。
 
-KBR 提供运行 API。新生物、动画分层和制作好的粒子效果来自接入模组及其资源。**KBR Lite（`0.5.1-lite`）**包含完整基础库 API（动画图、惯性过渡/运动变形/蒙太奇、状态机与同步组、IK/约束/程序化/重定向、带 `_e.png` 自动自发光层的 Tree/Baked/`poly_mesh`、GPU 驱动实体渲染/蒙皮/OIT、服务端姿态与权威关键帧、Bone Socket、求值 LOD、基岩粒子与 MoLang、OBB 部位选择/碰撞/物理材质/可破坏部位/生物平台寻路、关键帧技能、模型方块、可选 XPBD Ragdoll 及共享 `api.interop`/`api.metrics`/`api.capability` 契约），不含基岩附加包运行时。Lite 版与完整版共用模组 ID `kltyton_bedrock_runtime`，请二选一安装。
+KBR 提供运行 API。新生物、动画分层和制作好的粒子效果来自接入模组及其资源。**KBR Lite（`0.5.2-lite`）**包含完整基础库 API（动画图、惯性过渡/运动变形/蒙太奇、状态机与同步组、IK/约束/程序化/重定向、带 `_e.png` 自动自发光层的 Tree/Baked/`poly_mesh`、GPU 驱动实体渲染/蒙皮/OIT、服务端姿态与权威关键帧、Bone Socket、求值 LOD、基岩粒子与 MoLang、OBB 部位选择/碰撞/物理材质/可破坏部位/生物平台寻路、关键帧技能、模型方块、可选 XPBD Ragdoll 及共享 `api.interop`/`api.metrics`/`api.capability` 契约），不含基岩附加包运行时。Lite 版与完整版共用模组 ID `kltyton_bedrock_runtime`，请二选一安装。
 
 不包含可视化粒子编辑器，也不需要为了提供已整合的运行能力而安装参考项目的旧版 Mod JAR。
 

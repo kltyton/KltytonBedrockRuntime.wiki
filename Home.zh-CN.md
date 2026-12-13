@@ -2,11 +2,11 @@
 
 [English](https://github.com/kltyton/KltytonBedrockRuntime/wiki) | [简体中文](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Home.zh-CN)
 
-**Kltyton Bedrock Runtime（KBR）** 为 GeckoLib 扩展基岩版模型与粒子运行能力、动画组合，以及模型部位选择和碰撞。本 Wiki 对应基础库 API（已更新至 **0.5.1-lite**）。
+**Kltyton Bedrock Runtime（KBR）** 为 GeckoLib 扩展基岩版模型与粒子运行能力、动画组合，以及模型部位选择和碰撞。本 Wiki 对应基础库 API（已更新至 **0.5.2-lite**）。
 
 ## Lite 版与完整版
 
-- **KBR Lite（`0.5.1-lite`，[`lite` 分支](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite)）**：仅包含本 Wiki 文档对应的基础库 API——1D/2D BlendSpace 与多层/编译动画图、惯性过渡、距离匹配、步幅/朝向/斜坡变形、蒙太奇、可热重载独立 `animation_graphs/*.json`、动画状态机与同步组、IK 与骨骼约束、程序化动画与骨骼重定向、Tree/Baked 模型、带 `_e.png` 自动全亮自发光层的基岩版 `poly_mesh` 网格模型、基岩版粒子与 MoLang（Billboard 与 3D 模型粒子）、GPU 驱动实体渲染（视锥/Hi-Z 剔除、实例压缩、间接多绘制、几何 LOD、骨骼蒙皮、GPU `EMISSIVE` 与 26.3 Renderpearl/Vulkan OIT）、大规模服务端权威骨骼/关键帧求值（脏骨骼传播、姿态共享与并行求值、预编译 SoA 轨道、历史姿态缓存、帧预算调度与统一 `ModelPoseSnapshot`）、原生模型物理（4 点持久接触流形与 Warm Starting、旋转 CCD、6-DOF 移动参考系、多关节碰撞、`ObbCollisionMaterial` 摩擦与弹性反弹、`DestructibleModelParts` 动态破坏与恢复、`DynamicCompoundShape`、生物平台寻路承载与可选 XPBD Ragdoll）、Bone Socket、GeckoLib 关键帧技能、模型方块，以及跨项目零硬依赖的 `api.interop` / `api.metrics` / `api.capability` 契约；不含完整版的基岩附加包运行时（原样加载基岩资源包/行为包/`.mcpack`/`.mcaddon`、Script API、附加包实体/物品/方块/世界生成等）。
+- **KBR Lite（`0.5.2-lite`，[`lite` 分支](https://github.com/kltyton/KltytonBedrockRuntime/tree/lite)）**：仅包含本 Wiki 文档对应的基础库 API——1D/2D BlendSpace 与多层/编译动画图、惯性过渡、距离匹配、步幅/朝向/斜坡变形、蒙太奇、可热重载独立 `animation_graphs/*.json`、动画状态机与同步组、IK 与骨骼约束、程序化动画与骨骼重定向、Tree/Baked 模型、带 `_e.png` 自动全亮自发光层与每渲染实例加权持物蒙皮（`HeldSkinnedMeshes` / `Gecko5SkinnedMeshes` / `Gecko4SkinnedMeshes` / `SkinnedPoseBuffer`）的基岩版 `poly_mesh` 网格模型、基岩版粒子与 MoLang（Billboard 与 3D 模型粒子）、GPU 驱动实体渲染（视锥/Hi-Z 剔除、实例压缩、间接多绘制、几何 LOD、骨骼蒙皮、GPU `EMISSIVE` 与 26.3 Renderpearl/Vulkan OIT）、大规模服务端权威骨骼/关键帧求值（脏骨骼传播、姿态共享与并行求值、预编译 SoA 轨道、历史姿态缓存、帧预算调度与统一 `ModelPoseSnapshot`）、原生模型物理（4 点持久接触流形与 Warm Starting、旋转 CCD、6-DOF 移动参考系、多关节碰撞、`ObbCollisionMaterial` 摩擦与弹性反弹、`DestructibleModelParts` 动态破坏与恢复、`DynamicCompoundShape`、生物平台寻路承载与可选 XPBD Ragdoll）、Bone Socket、GeckoLib 关键帧技能、模型方块，以及跨项目零硬依赖的 `api.interop` / `api.metrics` / `api.capability` 契约；不含完整版的基岩附加包运行时（原样加载基岩资源包/行为包/`.mcpack`/`.mcaddon`、Script API、附加包实体/物品/方块/世界生成等）。
 - **共用标识**：Lite 版与完整版使用相同的模组 ID（`kltyton_bedrock_runtime`）、Java 包名（`com.kltyton.bedrockruntime`）、CurseForge 项目页和 Maven 产物名，版本号以 `-lite` 结尾。Lite 版与完整版二选一安装，不要同时放入 `mods/`。
 
 ## 从哪里开始

@@ -20,8 +20,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.5.1-lite'
-    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.5.1-lite'
+    compileOnly 'com.kltyton:kltyton_bedrock_runtime-common-26.3:0.5.2-lite'
+    runtimeOnly 'com.kltyton:kltyton_bedrock_runtime-neoforge-26.3:0.5.2-lite'
 }
 ```
 

@@ -141,9 +141,10 @@ flowchart LR
 
 增强网格可参与精确射线和部位选择；实体运动碰撞仍使用 OBB。只注册渲染模型并不等于授权服务端玩法动作，应按[碰撞与事件](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Collision-and-Events.zh-CN)中的实体与部位契约接入。
 
-## `_e.png` 自动全亮自发光层、服务端资产与 GPU 渲染（`0.5.1-lite`）
+## 加权持物蒙皮、`_e.png` 自动全亮自发光层、服务端资产与 GPU 渲染（`0.5.2-lite`）
 
-- **`poly_mesh` 可选 `_e.png` 自动自发光层**：当 `poly_mesh` 模型贴图旁存在同名 `<贴图>_e.png` 时，KBR Lite 在全部 10 个目标上为实体、手持物品与掉落物自动叠加全亮自发光渲染层（支持显式配置半透明或关闭，`F3+T` 热重载自动刷新）。
+- **每渲染实例加权持物与 `poly_mesh` 蒙皮**：按 `GeoRenderState`（`Gecko5SkinnedMeshes` / `HeldSkinnedMeshes`）或渲染作用域（`Gecko4SkinnedMeshes`）挂载不可变 4 骨骼 `SkinnedPoseBuffer` 与 `WeightedMeshAttachment`，支持握把相对锚定、左手负行列式镜像、`F3+T` 自动失效 `WeightedModelCache`，并在主通道、`_e.png` 与外部 `GeoRenderLayer` 间复用单次求值——详见[GPU 渲染与 OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT.zh-CN)。
+- **`poly_mesh` 可选 `_e.png` 自动自发光层**：当 `poly_mesh` 模型贴图旁存在同名 `<贴图>_e.png` 时，KBR Lite 在全部 10 个目标上为实体、手持物品与掉落物自动叠加全亮自发光渲染层（GeckoLib 5 使用 `order(1)` 保证 Vulkan 与 OpenGL 排序一致，`F3+T` 热重载自动刷新）。
 - **服务端基岩资产**：通过数据包（`data/<namespace>/`）或 `ServerBedrockAssetRegistry` 注册 `.geo.json` 与 `.animation.json`，让 `ServerAnimatedEntity` 直接在服务端求值并支持 `/reload` 热切换动画——详见[服务端姿态、挂点与物理](https://github.com/kltyton/KltytonBedrockRuntime/wiki/Server-Pose-and-Physics.zh-CN)。
 - **GPU 驱动渲染、骨骼蒙皮与 OIT**：使用 `SkinnedMeshCompiler` / `SkinnedMeshLodGenerator` 编译 `BedrockModelAsset`，通过 `GpuInstanceBatcher` / `DecoupledRenderPipeline` 提交合批（支持视锥与 Hi-Z 剔除、实例压缩、间接多绘制、全亮 GPU `EMISSIVE`、26.3 Renderpearl Vulkan/OpenGL + OIT、26.2 Blaze3D `GpuDevice` 及 1.20.1–26.1.2 OpenGL 3.2/4.3，光影模式下自动回退 CPU）——详见[GPU 渲染与 OIT](https://github.com/kltyton/KltytonBedrockRuntime/wiki/GPU-Rendering-and-OIT.zh-CN)。
 
